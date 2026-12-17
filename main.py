@@ -17,8 +17,11 @@ ENTRY = (
 
 
 def main() -> None:
+    # Gate guards: 1-280 characters and at most 25 words, checked before
+    # anything is written so a bad edit can never ship an invalid entry.
     assert 1 <= len(ENTRY) <= 280, "entry length outside gate"
     assert len(ENTRY.split()) <= 25, "entry over 25 words"
+    assert ENTRY == ENTRY.strip() and "\n" not in ENTRY, "one message only"
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
     target = output_dir / "entry.txt"
